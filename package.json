@@ -1,0 +1,16 @@
+{
+  "name": "shovel-sand",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "tune": "node tools/tune.mjs",
+    "sim": "node tools/sim.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/lilita-one": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
