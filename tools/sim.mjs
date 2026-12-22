@@ -15,10 +15,10 @@ function options(p) {
   return o;
 }
 let t = 0, dug = 0, money = 0; const log = []; const at = {}; let longest = 0, last = 0, nbuy = 0;
-const marks = [1, 2, 4, 6, 8, 12, 16, 20, 24, 28];
+const marks = [.25, .5, 1, 2, 3, 4, 5, 6, 8];
 const res = {};
-while (t < 28 * 3600) {
-  const dt = t < 3600 ? 5 : 20;
+while (t < 8 * 3600) {
+  const dt = t < 3600 ? 2 : 5;
   const r = rates(p, dug); dug += r.vps * dt; money += r.inc * dt; t += dt;
   for (const m of marks) if (!res[m] && t >= m * 3600) { res[m] = dug; console.log(`${m}h  ${Math.round(dug)} m³  ${r.vps.toFixed(2)} m³/s (Helfer ${(100*r.h/r.vps).toFixed(0)}%)  Tool ${B.TOOLS[p.tool].id}, ${p.carrier>=0?B.CARRIERS[p.carrier].id:'-'}  Käufe ${nbuy}`); }
   for (let guard = 0; guard < 20; guard++) {

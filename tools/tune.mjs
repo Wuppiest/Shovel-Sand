@@ -19,12 +19,12 @@ const HT = { intern: [.22, .55, 1.0], robot: [1.6, 2.3, 3.2, 4.4, 6, 8], drone: 
 for (const h of B.HELPERS) HT[h.id].forEach((t, i) => add(h.id, t, 3.5, p => p.helpers[h.id] = i + 1));
 ev.sort((a, b) => a.t - b.t);
 
-const p = B.newProgress(); let dug = 0, money = 0, k = 0; const M = [0]; const DT = 6;
+const p = B.newProgress(); let dug = 0, money = 0, k = 0; const M = [0]; const DT = 6; // Zeiten hier in Stunden bei PACE 1
 const V = {};
 for (let i = 1; i * DT <= 26 * 3600; i++) {
   const h = i * DT / 3600;
   while (k < ev.length && ev[k].t <= h) ev[k++].fn(p);
-  const r = rates(p, dug); dug += r.vps * DT; money += r.inc * DT; M.push(money);
+  const r = rates(p, dug); dug += r.vps * DT / B.PACE; money += r.inc * DT / B.PACE; M.push(money);
   if ([1, 2, 4, 6, 8, 12, 16, 20, 24].includes(+h.toFixed(4))) console.log(h + 'h', Math.round(dug), 'm³', r.vps.toFixed(2), 'm³/s  Helfer', (100 * r.h / r.vps).toFixed(0) + '%', 'Geld/h', Math.round(r.inc * 3600));
 }
 const mAt = h => M[Math.min(M.length - 1, Math.max(0, Math.round(h * 3600 / DT)))];

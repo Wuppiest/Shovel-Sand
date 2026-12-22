@@ -7,14 +7,17 @@ export const VALUE_PER_M3 = 100;
 export const GRAINS_PER_M3 = 100000;
 export const DOOR_PERCENT = 0.99;      // ab hier öffnet sich die Pyramide
 
+// Tempo des ganzen Spiels: Sand pro Aktion, Traglast und Helfer. Doppelt so hoch = halb so lange Spielzeit.
+export const PACE = 4;
+
 // Einziger Unterschied zwischen den Schwierigkeiten: die Größe der Wüste.
 export const DIFFS = {
-  easy:   { R: 70,  hours: 8,  seed: 1187 },
-  medium: { R: 98,  hours: 16, seed: 2291 },
-  hard:   { R: 122, hours: 24, seed: 3373 },
+  easy:   { R: 70,  hours: 2, seed: 1187 },
+  medium: { R: 98,  hours: 4, seed: 2291 },
+  hard:   { R: 122, hours: 6, seed: 3373 },
 };
 
-// vol = m³ pro Aktion, t = Sekunden pro Aktion, r = Radius des Lochs
+// vol = m³ pro Aktion (mal PACE), t = Sekunden pro Aktion, r = Radius des Lochs
 export const TOOLS = [
   { id: 'teaspoon', kind: 'scoop',   vol: 0.010, t: 0.75, r: 0.42 },
   { id: 'tablespoon',kind:'scoop',   vol: 0.021, t: 0.75, r: 0.50 },
@@ -76,6 +79,9 @@ export const GADGETS = [
   { id: 'jetpack' },
 ];
 
+for (const x of TOOLS) { x.vol *= PACE; x.r *= Math.pow(PACE, 0.16); }
+for (const x of [...CARRIERS, ...HELPERS]) x.cap *= PACE;
+
 // Preise kommen aus tools/tune.mjs (npm run tune), siehe README.
 export const levelPrice = (u, lvl) => PRICES[u.id][lvl];
 for (const x of [...TOOLS, ...CARRIERS, ...GADGETS]) x.price = PRICES[x.id][0];
@@ -112,7 +118,7 @@ export function stats(p) {
 }
 // Je voller der Geysir (gemessen an der eigenen Traglast), desto höher der Bonus.
 export const fullness = (stored, s) => {
-  const ref = Math.max(s.vol * 12, Math.min(s.capacity, 400) * 2.5);
+  const ref = Math.max(s.vol * 12, Math.min(s.capacity, 400 * PACE) * 2.5);
   return Math.min(1, stored / ref);
 };
 // Tiefere Schichten sind mehr wert. y = Höhe über Null

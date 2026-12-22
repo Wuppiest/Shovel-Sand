@@ -3,7 +3,7 @@ export const DICT = {
   de: {
     tagline: 'Eine Wüste. Ein Teelöffel. Ein Geysir.',
     easy: 'Einfach', medium: 'Mittel', hard: 'Schwer',
-    easyD: 'Kleine Wüste, rund 8 Stunden', mediumD: 'Große Wüste, rund 16 Stunden', hardD: 'Riesige Wüste, rund 24 Stunden',
+    easyD: 'Kleine Wüste, rund 2 Stunden', mediumD: 'Große Wüste, rund 4 Stunden', hardD: 'Riesige Wüste, rund 6 Stunden',
     newGame: 'Neues Spiel', cont: 'Weiterspielen', empty: 'Noch kein Körnchen bewegt', del: 'Löschen', exp: 'Sichern', imp: 'Laden aus Datei',
     delQ: 'Spielstand „{x}“ wirklich löschen? Der ganze Sand liegt dann wieder da.', yesDel: 'Ja, löschen', cancel: 'Abbrechen', impBad: 'Diese Datei ist kein Shovel-Sand-Spielstand.', impOk: 'Spielstand „{x}“ geladen.',
     leer: '{x} % leer', played: '{x} gespielt', settings: 'Einstellungen', music: 'Musik', sfx: 'Sounds', sens: 'Maus- und Touch-Tempo', fov: 'Sichtfeld', quality: 'Grafik', qLow: 'Niedrig', qMid: 'Mittel', qHigh: 'Hoch', invert: 'Blick oben/unten umkehren', lang: 'Sprache', close: 'Schließen',
@@ -34,7 +34,7 @@ export const DICT = {
   en: {
     tagline: 'One desert. One teaspoon. One geyser.',
     easy: 'Easy', medium: 'Medium', hard: 'Hard',
-    easyD: 'Small desert, about 8 hours', mediumD: 'Big desert, about 16 hours', hardD: 'Giant desert, about 24 hours',
+    easyD: 'Small desert, about 2 hours', mediumD: 'Big desert, about 4 hours', hardD: 'Giant desert, about 6 hours',
     newGame: 'New game', cont: 'Continue', empty: 'Not a single grain moved yet', del: 'Delete', exp: 'Back up', imp: 'Load from file',
     delQ: 'Really delete the “{x}” save? All the sand will be back.', yesDel: 'Yes, delete', cancel: 'Cancel', impBad: 'This file is not a Shovel Sand save.', impOk: 'Save “{x}” loaded.',
     leer: '{x}% empty', played: '{x} played', settings: 'Settings', music: 'Music', sfx: 'Sounds', sens: 'Look speed', fov: 'Field of view', quality: 'Graphics', qLow: 'Low', qMid: 'Medium', qHigh: 'High', invert: 'Invert look up/down', lang: 'Language', close: 'Close',

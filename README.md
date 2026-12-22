@@ -24,4 +24,5 @@ npm run tune    # rechnet die Preise neu aus (src/prices.js)
 npm run sim     # simuliert die Spieldauer
 ```
 
+Wie lange das Spiel dauert, regelt `PACE` in `src/balance.js`: doppelt so hoch heißt halb so lang.
 Werkzeuge, Upgrades und Wüstengrößen stehen in `src/balance.js`, alle Texte in `src/i18n.js`.
