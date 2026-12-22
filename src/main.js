@@ -109,6 +109,8 @@ class App {
   closeUI() { if (!this.ui) return; this.ui = null; this.UI.clear(); this.A.play('ui'); if (this.playing()) this.lock(); }
 
   // ---------- Kaufen ----------
+  // Test-Knopf: verzehnfacht das Geld (mindestens 1.000, höchstens 1 Billion)
+  cheat() { const G = this.G; G.money = Math.max(G.money, Math.min(1e12, Math.max(1000, G.money * 10))); this.UI.moneyShown = G.money; this.A.play('coin', .6); this.UI.cash(); this.UI.frame(0); this.save(); }
   refresh() { this.G.s = B.stats(this.G.p); }
   buy(id) {
     const G = this.G, p = G.p, T = B.TOOLS.findIndex(x => x.id === id), C = B.CARRIERS.findIndex(x => x.id === id), u = B.UPGRADES.find(x => x.id === id), h = [...B.HELPERS, ...B.HELPER_UPS].find(x => x.id === id), g = B.GADGETS.find(x => x.id === id); const price = T >= 0 ? B.TOOLS[T].price : C >= 0 ? B.CARRIERS[C].price : u ? B.levelPrice(u, p.up[id]) : h ? B.levelPrice(h, p.helpers[id]) : g.price;
