@@ -13,6 +13,8 @@ Eine Wüste. Ein Teelöffel. Ein Geysir. Browserspiel in einer einzigen Datei: `
 | 1–9, Mausrad | Werkzeug wechseln |
 | T / C / P | Teleporter / Sammlung / Pause |
 
+Am Handy: Stick links zum Laufen (bis zum Rand rennen), wischen zum Umsehen, Knöpfe rechts für den Rest.
+
 ## Entwickeln
 
 `index.html` wird aus `src/` gebaut, also dort ändern und nicht in der fertigen Datei.

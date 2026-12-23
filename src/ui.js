@@ -31,6 +31,8 @@ export async function makeThumbs(env, tick) {
   pm.dispose(); r.dispose(); r.forceContextLoss();
 }
 
+// Reagiert schon beim Berühren: Solange ein Finger den Stick hält, löst ein zweiter auf dem Handy keinen Klick aus
+export const press = (b, f) => { b.onpointerdown = e => { e.preventDefault(); f(); }; b.ontouchstart = e => e.preventDefault(); };
 export class UI {
   constructor(app) { this.app = app; this.root = $('#ui'); this.tab = 'tools'; this.moneyShown = 0; this.build(); }
   build() {
@@ -43,7 +45,7 @@ export class UI {
       <div id="prompt" class="hide"></div>
       <div id="bars"><div class="bar" id="lbar"><div class="row"><span class="st">${t('load')}</span><span class="st" id="lV"></span></div><div class="track"><b id="lB"></b></div></div><div class="bar" id="gbar"><div class="row"><span class="st" id="gN">${t('inGeyser')}</span><span class="st" id="gV"></span></div><div class="track"><b id="gB"></b></div></div></div>
       <div id="bar"></div><canvas id="radar" class="hide" width="380" height="380"></canvas><div id="radarN" class="st hide"></div>
-      <div id="touch"><button id="tDig">${t('bDig')}</button><button id="tJump">${t('bJump')}</button><button id="tUse">${t('bUse')}</button><button id="tShop">${t('bShop')}</button><button id="tTele" class="hide">${t('bTele')}</button><button id="tPause">${t('bPause')}</button></div></div><div id="layer"></div>`;
+      <div id="touch"><div id="stick"><i><b></b></i></div><button id="tDig">${t('bDig')}</button><button id="tJump">${t('bJump')}</button><button id="tUse">${t('bUse')}</button><button id="tShop">${t('bShop')}</button><button id="tTele" class="hide">${t('bTele')}</button><button id="tPause">${t('bPause')}</button></div></div><div id="layer"></div>`;
     this.H = {}; for (const e of this.root.querySelectorAll('[id]')) this.H[e.id] = e; this.layer = this.H.layer; this.app.bindTouch?.(this.H); if (this.app.G) this.toolbar();
   }
   hud(on) { this.H.hud.classList.toggle('hide', !on); }
@@ -65,7 +67,7 @@ export class UI {
   cross(mode, prog) { const c = this.H.cross; if (c._m !== mode) { c._m = mode; c.setAttribute('class', mode); } this.H.cP.setAttribute('stroke-dasharray', `${(prog * 69.1).toFixed(1)} 100`); }
   banner(id, reward) { document.getElementById('banner')?.remove(); const [n, d] = DICT[I.lang].big[id], b = el(`<div id="banner"><img alt=""><h2 class="disp"></h2><p></p><div class="r"></div></div>`); b.querySelector('img').src = thumbs['b_' + id] || ''; b.querySelector('h2').textContent = n; b.querySelector('p').textContent = d; b.querySelector('.r').textContent = t('bonus', { x: F(reward) }); this.H.hud.append(b); setTimeout(() => b.remove(), 6500); }
   toolbar() { // nur die letzten Werkzeuge
-    const p = this.app.G.p, b = this.H.bar; b.innerHTML = ''; const n = p.best + 1, from = Math.max(0, n - 6); for (let i = from; i < n; i++) { const e = el(`<button aria-label="${item(B.TOOLS[i].id)[0]}"><img alt="" src="${thumbs[B.TOOLS[i].id] || ''}"><span>${i - from + 1}</span></button>`); if (i === p.tool) e.classList.add('on'); e.onclick = () => this.app.equip(i); b.append(e); } this.barFrom = from; b.classList.toggle('hide', n < 2);
+    const p = this.app.G.p, b = this.H.bar; b.innerHTML = ''; const n = p.best + 1, from = Math.max(0, n - 6); for (let i = from; i < n; i++) { const e = el(`<button aria-label="${item(B.TOOLS[i].id)[0]}"><img alt="" src="${thumbs[B.TOOLS[i].id] || ''}"><span>${i - from + 1}</span></button>`); if (i === p.tool) e.classList.add('on'); press(e, () => this.app.equip(i)); b.append(e); } this.barFrom = from; b.classList.toggle('hide', n < 2);
     this.H.tTele.classList.toggle('hide', !p.gadgets.teleport); this.H.radar.classList.toggle('hide', !p.gadgets.radar); this.H.radarN.classList.toggle('hide', !p.gadgets.radar);
   }
   // ---------- Laden ----------
@@ -97,7 +99,7 @@ export class UI {
   }
   confirm(q, yes, f) { const o = el(`<div class="over"><div class="panel box" role="alertdialog"><p style="font-size:20px"></p><div style="display:flex;gap:12px;margin-top:22px"><button class="btn red">${yes}</button><button class="btn alt">${t('cancel')}</button></div></div></div>`); o.querySelector('p').textContent = q; const [y, n] = o.querySelectorAll('button'); y.onclick = () => { o.remove(); f(); }; n.onclick = () => o.remove(); this.layer.append(o); n.focus(); }
   pause() {
-    this.layer.innerHTML = `<div class="over"><div class="panel box scroll" style="display:block"><h2 class="disp">${t('paused')}</h2><div class="col"><button class="btn" id="pR">${t('resume')}</button><button class="btn alt" id="pA">${t('album')}</button><button class="btn alt" id="pS">${t('settings')}</button><button class="btn alt" id="pU">${t('unstuck')}</button><button class="btn red" id="pC">${t('cheat')}</button><button class="btn alt" id="pM">${t('toMenu')}</button></div><div class="keys">${DICT[I.lang].ctl.map(([a, b]) => `<b>${a}</b><span>${b}</span>`).join('')}</div></div></div>`;
+    this.layer.innerHTML = `<div class="over"><div class="panel box scroll" style="display:block"><h2 class="disp">${t('paused')}</h2><div class="col"><button class="btn" id="pR">${t('resume')}</button><button class="btn alt" id="pA">${t('album')}</button><button class="btn alt" id="pS">${t('settings')}</button><button class="btn alt" id="pU">${t('unstuck')}</button><button class="btn red" id="pC">${t('cheat')}</button><button class="btn alt" id="pM">${t('toMenu')}</button></div><div class="keys">${DICT[I.lang][document.body.matches('.touch:not(.keys)') ? 'ctlT' : 'ctl'].map(([a, b]) => `<b>${a}</b><span>${b}</span>`).join('')}</div></div></div>`;
     const a = this.app; $('#pR').onclick = () => a.closeUI(); $('#pA').onclick = () => a.openUI('album'); $('#pS').onclick = () => this.settings(() => a.openUI('pause')); $('#pC').onclick = () => a.cheat(); $('#pU').onclick = () => a.unstuck(); $('#pM').onclick = () => a.quit();
   }
   settings(back) {

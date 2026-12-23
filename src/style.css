@@ -76,3 +76,20 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 @media (max-width: 1240px) { #bars { left: 24px; transform: none; flex-direction: column; gap: 9px; bottom: 20px; } .bar { width: 214px !important; } }
 @media (max-width: 700px) { .slots { grid-template-columns: 1fr; } #menu { overflow-y: auto; pointer-events: auto; gap: 16px; } #hint { max-width: 80vw; top: 118px; font-size: 15px; } #toasts { top: 210px; } #bars { flex-direction: column; left: 20px; transform: none; bottom: 100px; } #bar { display: none; } }
 @media (prefers-reduced-motion: reduce) { .toast, #banner, #money.up, .shake { animation: none; } }
+
+/* ---------- Finger: Stick links, Knöpfe rechts, Anzeigen oben ---------- */
+.touch { --u: max(14px, env(safe-area-inset-bottom)); --re: max(14px, env(safe-area-inset-right)); }
+#stick { position: absolute; left: 0; bottom: 0; width: calc(max(12px, env(safe-area-inset-left)) + 144px); height: calc(var(--u) + 144px); pointer-events: auto; touch-action: none; } #stick i { position: absolute; left: max(12px, env(safe-area-inset-left)); bottom: var(--u); width: 132px; height: 132px; border-radius: 50%; background: rgba(8, 38, 44, .5); box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .35); } #stick b { position: absolute; left: 36px; top: 36px; width: 60px; height: 60px; border-radius: 50%; background: #fff; opacity: .85; }
+.touch #tDig { right: var(--re); bottom: var(--u); width: 124px; height: 124px; } .touch #tJump, .touch #tUse { right: calc(var(--re) + 134px); width: 68px; height: 68px; font-size: 13px; } .touch #tJump { bottom: var(--u); } .touch #tUse { bottom: calc(var(--u) + 80px); } .touch #tShop { right: calc(var(--re) + 28px); bottom: calc(var(--u) + 134px); } .touch #tTele { right: calc(var(--re) + 108px); bottom: calc(var(--u) + 158px); }
+.touch #hud:has(#prompt:not(.hide)) #tUse { background: var(--yellow); color: var(--ink); } .touch:not(.keys) #prompt kbd { display: none; }
+.touch #bars { left: 24px; top: 112px; bottom: auto; transform: none; flex-direction: column; gap: 7px; } .touch #toasts { top: 206px; } .touch #hint { left: 380px; top: 16px; transform: none; max-width: calc(100vw - 530px); font-size: 15px; padding: 10px 16px; }
+.touch #radar { right: 14px; top: 12px; width: 112px; height: 112px; } .touch #radarN { right: 14px; top: 126px; width: 112px; font-size: 13px; }
+.touch #bar { right: calc(var(--re) + 218px); bottom: var(--u); gap: 4px; } .touch #bar button { width: 44px; height: 44px; } .touch #bar img { width: 40px; height: 40px; margin: 2px; } .touch #bar span { display: none; }
+@media (max-width: 700px) {
+  #menu .top { flex-direction: column; align-items: flex-end; }
+  .touch #tPause { left: auto; right: 14px; top: 14px; } .touch #bars { flex-direction: row; gap: 14px; } .touch .bar { width: calc(50vw - 31px) !important; } .touch .bar .row { font-size: 13px; } .touch #hint { left: 50%; top: 166px; transform: translateX(-50%); max-width: 84vw; } .touch #toasts { top: 236px; }
+  #shop header { flex-wrap: wrap; gap: 8px 12px; padding: 12px 14px; } #shop header h2 { font-size: 26px; } #shop #cheat { order: 1; font-size: 15px; padding: 9px 14px 8px; } #shop .cash { font-size: 25px; } .tabs { padding: 0 14px; gap: 4px; } .tabs button { flex: 1; font-size: 19px; padding: 11px 4px 10px; }
+  .touch #prompt { top: calc(50% - 60px); }
+  .touch #radar { top: 172px; } .touch #radarN { top: 288px; } .touch #bar { display: flex; right: var(--re); bottom: calc(var(--u) + 236px); }
+}
+@media (max-height: 500px) { #menu { overflow-y: auto; pointer-events: auto; gap: 10px; } #menu h1 { font-size: 44px; } #menu .tag { margin-top: 8px; } .slot { padding: 12px 14px; } .slot .act { margin-top: 8px; } }
